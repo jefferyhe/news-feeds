@@ -1,0 +1,24 @@
+name: promptpush
+services:
+- name: web
+  source_dir: /
+  github:
+    repo: your-username/promptpush
+    branch: main
+  run_command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+  environment_slug: python
+  instance_count: 1
+  instance_size_slug: basic-xxs
+  envs:
+  - key: OPENAI_API_KEY
+    scope: RUN_TIME
+    value: your-openai-key-here
+  - key: NEWSAPI_KEY
+    scope: RUN_TIME
+    value: your-newsapi-key-here
+  - key: TELEGRAM_BOT_TOKEN
+    scope: RUN_TIME
+    value: your-telegram-token-here
+  http_port: 8000
+  health_check:
+    http_path: /healthz 
